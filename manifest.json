@@ -1,21 +1,48 @@
 {
   "manifest_version": 3,
   "name": "RAM Defender",
-  "version": "1.0",
-  "description": "Otimiza a memória RAM, economiza bateria e organiza suas abas de forma inteligente.",
-  "action": {
-    "default_popup": "popup.html"
-  },
+  "version": "1.0.0",
+  "description": "Monitor de RAM, bateria e abas em tempo real para o Chrome.",
   "permissions": [
-    "tabs", 
-    "tabGroups", 
-    "scripting", 
-    "storage"
+    "tabs",
+    "processes",
+    "system.memory",
+    "storage",
+    "scripting",
+    "alarms"
   ],
   "host_permissions": [
-    "*://*.youtube.com/*"
+    "<all_urls>"
   ],
   "background": {
     "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    },
+    "default_title": "RAM Defender"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.youtube.com/*"],
+      "js": ["content/youtube-optimizer.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content/eco-mode.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
   }
 }
