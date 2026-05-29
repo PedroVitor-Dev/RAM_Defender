@@ -2,36 +2,55 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>RAM Defender</title>
     <link rel="stylesheet" href="popup.css">
 </head>
 <body>
-    <div class="container">
-        <header>
-            <h1>🛡️ RAM Defender</h1>
-            <p>Seu Chrome mais leve</p>
+    <div class="app-container">
+        <header class="main-header">
+            <div class="logo-area">
+                <span class="icon">🛡️</span>
+                <h1>RAM <span class="weight-light">Defender</span></h1>
+            </div>
+            <span class="version">v1.0</span>
         </header>
 
-        <main>
-            <section class="status-panel">
-                <h2>Status Atual</h2>
-                <p>Abas abertas: <span id="tab-count">0</span></p>
-            </section>
+        <section class="status-card">
+            <div class="status-info">
+                <p class="label">Abas Ativas</p>
+                <p class="value" id="tab-count">0</p>
+            </div>
+            <div class="status-icon">📊</div>
+        </section>
 
-            <section class="actions">
-                <button id="btn-eco">🍃 Ativar Eco Mode</button>
-                <button id="btn-group">📑 Agrupar Abas</button>
-                <button id="btn-youtube">▶️ Otimizar YouTube</button>
-            </section>
+        <main class="actions-area">
+            <h2 class="section-title">Controles Rápidos</h2>
             
-            <section class="tab-list">
-                <h3>Abas Ativas</h3>
-                <ul id="active-tabs-list">
-                    <li>Carregando...</li>
-                </ul>
-            </section>
+            <div class="buttons-grid">
+                <button id="btn-eco" class="btn btn-emerald">
+                    <span class="btn-icon">🍃</span>
+                    <span class="btn-text">Eco Mode</span>
+                </button>
+                
+                <button id="btn-group" class="btn btn-slate">
+                    <span class="btn-icon">📑</span>
+                    <span class="btn-text">Agrupar Abas</span>
+                </button>
+                
+                <button id="btn-youtube" class="btn btn-red">
+                    <span class="btn-icon">▶️</span>
+                    <span class="btn-text">Otimizar YT</span>
+                </button>
+            </div>
         </main>
+
+        <footer class="tab-list-area">
+            <h2 class="section-title">Alerta de Consumo</h2>
+            <ul id="active-tabs-list" class="minimal-list">
+                <li class="empty-state">Monitoramento em breve...</li>
+            </ul>
+        </footer>
     </div>
-    
-    </body>
+</body>
 </html>
